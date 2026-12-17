@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html:not(.dark) {
+  --c-bg: 237 227 217;
+  --c-panel: 255 250 245;
+  --c-raised: 245 239 230;
+  --c-text: 78 52 46;
+  --c-muted: 120 95 85;
+  --c-line: 220 205 190;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  @apply bg-base text-body font-sans antialiased;
+  background-image: radial-gradient(1200px 600px at 85% -10%, rgba(111, 78, 55, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(111, 78, 55, 0.08), transparent 55%);
+  background-attachment: fixed;
+}
+html:not(.dark) body {
+  background-image: radial-gradient(1200px 600px at 85% -10%, rgba(111, 78, 55, 0.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(111, 78, 55, 0.08), transparent 55%);
+}
+
+@layer components {
+  .glass {
+    @apply bg-panel/70 backdrop-blur-xl border border-line/80;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-panel/80 shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-raised/70 px-3.5 py-2.5 text-sm text-body placeholder:text-muted/70 outline-none transition focus:border-electric-400 focus:ring-2 focus:ring-electric-400/25 disabled:opacity-60;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-raised/70 px-2.5 py-0.5 text-xs font-medium text-muted;
+  }
+  .link {
+    @apply text-electric-400 hover:text-electric-300 underline-offset-4 hover:underline;
+  }
+  .prose-lesson h2 {
+    @apply mt-6 mb-2 text-lg font-bold text-body;
+  }
+  .prose-lesson p {
+    @apply mb-3 leading-relaxed text-body/90;
+  }
+  .prose-lesson ul {
+    @apply mb-3 list-disc space-y-1.5 pl-5 text-body/90;
+  }
+  .prose-lesson code {
+    @apply rounded bg-raised px-1.5 py-0.5 font-mono text-[0.85em] text-electric-300;
+  }
+  .prose-lesson pre {
+    @apply mb-3 overflow-x-auto rounded-xl border border-line bg-raised p-3 font-mono text-xs text-body;
+  }
+  .prose-lesson table {
+    @apply mb-4 w-full border-collapse text-sm;
+  }
+  .prose-lesson th,
+  .prose-lesson td {
+    @apply border border-line px-2.5 py-1.5 text-left align-top;
+  }
+  .prose-lesson th {
+    @apply bg-raised font-semibold;
+  }
+  .prose-lesson blockquote {
+    @apply mb-3 border-l-2 border-electric-400/60 pl-3 italic text-muted;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-line));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* SVG circuit animation helper */
+.trace-flow {
+  stroke-dasharray: 8 10;
+  animation: dash 1.2s linear infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.recharts-cartesian-axis-tick text {
+  fill: rgb(var(--c-muted));
+  font-size: 11px;
+}
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+  border: 1px solid rgb(var(--c-line)) !important;
+  background: rgb(var(--c-panel)) !important;
+  color: rgb(var(--c-text)) !important;
+}

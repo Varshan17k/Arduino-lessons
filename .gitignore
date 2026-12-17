@@ -1,3 +1,9 @@
 node_modules
 .env.example
 /docs/API.md
+
+# Runtime/generated artifacts
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+server/nul
